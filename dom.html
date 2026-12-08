@@ -1,0 +1,71 @@
+<html>
+  <head>
+    <title>DOM</title>
+    <style>
+      .js-subscribe{
+        border:none;
+        border-radius: 50px;;
+        padding:10px 20px;
+        color:white;
+        background-color: rgb(26, 24, 24);
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .is-subscribed{
+        border:none;
+        border-radius: 50px;;
+        padding:10px 20px;
+        color:rgb(0, 0, 0);
+        background-color: rgb(240, 240, 240);
+        font-weight: bold;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    Youtube Subscribe Button <br><br> 
+    <Button class="js-subscribe" onclick="subscribe()">Subscribe</Button>
+    <p>
+      <b>Shipping charges</b>
+    </p>
+    <p>
+      Free Shipping On minimum Order value <b>$100</b><br>
+      <b>$10</b> Shipping charges for orders Below <b>$100</b>
+    </p>
+    <input type="number" placeholder="Enter order value" class="js-input" onkeydown="handelKeyDown(event)">
+    <button class="js-calculate-button" onclick="calculate()">
+      Calculate
+    </button>
+    <p class="js-result-p">
+
+    </p>
+  <script>
+    function subscribe(){
+      let subButtonElem = document.querySelector('.js-subscribe');
+      if(subButtonElem.innerText === 'Subscribe'){
+        subButtonElem.innerText = 'Subscribed';
+        subButtonElem.classList.add('is-subscribed');
+      }
+      else{
+        subButtonElem.innerText = 'Subscribe';
+        subButtonElem.classList.remove('is-subscribed');
+      }
+    }
+   
+    function calculate(){
+      let total = 0;
+      let cost = Number(document.querySelector('.js-input').value);
+      let shipping = 0;
+      if(cost <= 100)
+        shipping = 10;
+      total = cost + shipping;
+      let resultElem = document.querySelector('.js-result-p');
+      resultElem.innerHTML = `Grand Total: $${total}`;
+    }
+    function handelKeyDown(event){
+      if(event.key === 'Enter')
+      calculate();
+    }
+  </script>
+  </body>
+</html>
